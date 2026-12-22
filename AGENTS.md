@@ -18,7 +18,13 @@ the path unclear:
 
 The source tree also holds code for the `phone` and `echo` flavors. They talk to services that are
 not published, are not released and are not supported; do not set them up for the user, and say so
-if asked. The Echo Show 5 (`echo`) needs a custom ROM that is not published.
+if asked. The `echo` flavor is a wall-panel build that needs a custom ROM that is not published.
+
+**An Echo Show is still a valid device for the public app.** The released APK (flavor `open`) runs on any device with
+Android 8.0 or newer, and was tested on an Amazon Echo Show 5 (first generation) that its owner had already reflashed
+with LineageOS 18.1. If the user's Echo Show already runs Android and accepts `adb`, treat it as any other device on
+paths A and B. If it still runs Amazon's software, say that the app cannot be installed on it as it is, and that this
+repository has no ROM and no reflashing instructions: do not attempt to unlock, root or reflash the device.
 
 ## Rules
 
