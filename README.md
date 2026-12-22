@@ -22,6 +22,11 @@ camera, microphone, Bluetooth or location permission. Unless you switch on loadi
   servers.
 - You do **not** need to run anything else. There is no companion server.
 
+**Old hardware is fine.** The app was tested on a 2018 phone (Sony Xperia XZ2 Compact) and on an Amazon Echo Show 5
+(first generation: 1 GB of RAM, a 960x480 screen) that had been reflashed with LineageOS 18.1 (Android 11), where it
+makes a small always-on board. Putting Android on an Echo Show is your own project: this repository has no ROM and
+no instructions for it.
+
 ## Quick start (about 5 minutes)
 
 ### 1. Get the file
