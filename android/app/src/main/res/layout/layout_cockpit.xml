@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CockpitSurfaceView's content: a page header, three session lanes (NEEDS YOU, WORKING,
+     DONE + IDLE, each inflated from layout_cockpit_lane.xml into cockpitLanes) and the usage
+     rail. Fixed high-contrast styling, no theme tokens: same rule as identityBadge/askCard,
+     this is its own visual family, not a themed presenter. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FF0C0A09">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="4dp"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="COCKPIT"
+            android:textColor="#FFFBBF24"
+            android:textStyle="bold"
+            android:letterSpacing="0.1"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/cockpitSessionCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#FFD6D3D1"
+            android:textStyle="bold"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="#FFFBBF24" />
+
+    <TextView
+        android:id="@+id/cockpitEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="No active sessions"
+        android:textColor="#FF57534E"
+        android:textSize="20sp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/cockpitLanes"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:paddingHorizontal="4dp" />
+
+    <LinearLayout
+        android:id="@+id/cockpitUsageRail"
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:orientation="horizontal"
+        android:background="#FF0C0A09"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="6dp"
+        android:visibility="gone" />
+
+</LinearLayout>

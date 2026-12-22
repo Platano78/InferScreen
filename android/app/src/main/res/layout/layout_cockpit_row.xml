@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One session row in a CockpitSurfaceView lane, two lines.
+     Line 1: agent chip, name, state word. Line 2: model word, context bar and percent, tokens,
+     age. Inflated once per session when the lane's shape changes; the age is the only field the
+     1s tick touches afterward (see CockpitSurfaceView.tick). The whole row is the tap target. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="3dp"
+    android:orientation="horizontal"
+    android:background="#FF14110F"
+    android:gravity="center_vertical">
+
+    <View
+        android:id="@+id/cockpitRowAccent"
+        android:layout_width="4dp"
+        android:layout_height="match_parent"
+        android:background="#FF44403C" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="5dp"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/cockpitRowAgent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:paddingHorizontal="5dp"
+                android:paddingVertical="1dp"
+                android:background="@drawable/agent_chip_pi"
+                android:text="PI"
+                android:textColor="#FF5EEAD4"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/cockpitRowName"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:textColor="#FFFAFAF9"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:singleLine="true"
+                android:ellipsize="end" />
+
+            <TextView
+                android:id="@+id/cockpitRowState"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:textColor="#FF78716C"
+                android:textStyle="bold"
+                android:textSize="11sp"
+                android:letterSpacing="0.06"
+                android:singleLine="true" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/cockpitRowModel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:textColor="#FFA8A29E"
+                android:textStyle="bold"
+                android:textSize="10sp"
+                android:letterSpacing="0.04"
+                android:singleLine="true"
+                android:visibility="gone" />
+
+            <!-- Context bar: fixed 36dp track, the fill width is set in code from the fraction. -->
+            <FrameLayout
+                android:layout_width="36dp"
+                android:layout_height="6dp"
+                android:background="#FF292524">
+
+                <View
+                    android:id="@+id/cockpitRowCtxFill"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/cockpitRowContext"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:textColor="#FFD6D3D1"
+                android:textSize="11sp"
+                android:singleLine="true" />
+
+            <TextView
+                android:id="@+id/cockpitRowTokens"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:gravity="end"
+                android:textColor="#FFA8A29E"
+                android:textSize="11sp"
+                android:singleLine="true"
+                android:ellipsize="end" />
+
+            <TextView
+                android:id="@+id/cockpitRowAge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:gravity="end"
+                android:textColor="#FF78716C"
+                android:textSize="11sp"
+                android:singleLine="true" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

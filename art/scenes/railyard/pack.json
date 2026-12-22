@@ -1,0 +1,141 @@
+{
+ "schema": "inferscreen-scene-pack/2",
+ "id": "railyard",
+ "title": "Night rail yard",
+ "private": false,
+ "license_note": "Test fixture: a scene manifest with no media.",
+ "frame": {
+  "w": 960,
+  "h": 480
+ },
+ "tods": [
+  "day",
+  "dusk",
+  "night"
+ ],
+ "weathers": [
+  "calm",
+  "choppy",
+  "storm"
+ ],
+ "events": {
+  "arrival": {
+   "audio": true
+  },
+  "seat_up": {
+   "audio": false
+  },
+  "job_done": {
+   "audio": false
+  },
+  "strain": {
+   "audio": false
+  },
+  "quiet_end": {
+   "audio": true
+  },
+  "model_swap": {
+   "audio": true
+  }
+ },
+ "clips": {
+  "loop": "loop_{tod}_{weather}.mp4",
+  "transition": "tr_{tod}_{from}_to_{to}.mp4",
+  "event": "ev_{kind}_{tod}_{weather}.mp4",
+  "fps": 24,
+  "frames": 97
+ },
+ "anchors": {
+  "horizon_y": 300,
+  "slots": [
+   {
+    "slot": 1,
+    "box": [
+     199,
+     131,
+     61,
+     228
+    ],
+    "sign": [
+     229,
+     168
+    ],
+    "base_y": 359,
+    "lean_deg": 0.0
+   },
+   {
+    "slot": 2,
+    "box": [
+     345,
+     120,
+     61,
+     239
+    ],
+    "sign": [
+     375,
+     159
+    ],
+    "base_y": 359,
+    "lean_deg": 0.0
+   },
+   {
+    "slot": 3,
+    "box": [
+     478,
+     103,
+     65,
+     256
+    ],
+    "sign": [
+     510,
+     145
+    ],
+    "base_y": 359,
+    "lean_deg": 0.0
+   },
+   {
+    "slot": 4,
+    "box": [
+     611,
+     117,
+     61,
+     242
+    ],
+    "sign": [
+     641,
+     155
+    ],
+    "base_y": 359,
+    "lean_deg": 0.0
+   },
+   {
+    "slot": 5,
+    "box": [
+     781,
+     69,
+     80,
+     290
+    ],
+    "sign": [
+     821,
+     119
+    ],
+    "base_y": 359,
+    "lean_deg": 0.0
+   }
+  ],
+  "dial": {
+   "cx": 160,
+   "cy": 69,
+   "r": 24
+  },
+  "flock": {
+   "box": [
+    270,
+    8,
+    680,
+    60
+   ]
+  }
+ }
+}

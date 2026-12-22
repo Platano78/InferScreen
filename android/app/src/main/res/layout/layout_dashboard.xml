@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- D3: ONE fixed surface, no tabs, no navigation - everything below is always on screen,
+     proportional (not fixed-pixel) so the same APK also works at 1280x800 / tablet sizes. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/dashboardRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg">
+
+    <!-- Demo / sim badges - ALWAYS visible when active, never confusable with live data
+         (spec requirement: "badge it visibly on screen"). -->
+    <TextView
+        android:id="@+id/demoBadge"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/demo_banner"
+        android:textColor="#000000"
+        android:textStyle="bold"
+        android:textSize="11sp"
+        android:gravity="center"
+        android:padding="2dp"
+        android:visibility="gone" />
+
+    <!-- Top strip: connection state, document age, intensity/tier gauge. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="12"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/connectionState"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="@color/fg_primary" />
+
+        <TextView
+            android:id="@+id/docAge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:textSize="10sp"
+            android:textColor="@color/fg_dim" />
+
+        <app.inferscreen.ui.IntensityGaugeView
+            android:id="@+id/intensityGauge"
+            android:layout_width="0dp"
+            android:layout_height="16dp"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp" />
+    </LinearLayout>
+
+    <!-- warnings[] - the producer's only operator-relevant channel; never dropped (rule 8). -->
+    <TextView
+        android:id="@+id/warningsLine"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="6"
+        android:paddingHorizontal="8dp"
+        android:textSize="10sp"
+        android:textColor="@color/warn_hot"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:visibility="gone" />
+
+    <!-- Main region: one column per host, populated at runtime. -->
+    <LinearLayout
+        android:id="@+id/hostContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="68"
+        android:orientation="horizontal" />
+
+</LinearLayout>

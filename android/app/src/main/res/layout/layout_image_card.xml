@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ImageCardView's content: a PatchBay image with Keep / Toss. Fixed high-contrast styling, no
+     theme tokens (same rule as layout_ask_card.xml: it overlays every surface). The scrim is
+     clickable so a stray tap never reaches the scene underneath. ImageCardView sizes the picture
+     and picks the orientation of the row in code (a square at most 80% of the screen height). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/imageCardRow"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:gravity="center"
+    android:background="#F00C0A09"
+    android:clickable="true"
+    android:focusable="false">
+
+    <ImageView
+        android:id="@+id/imageCardPicture"
+        android:layout_width="384dp"
+        android:layout_height="384dp"
+        android:scaleType="fitCenter"
+        android:contentDescription="@null" />
+
+    <LinearLayout
+        android:id="@+id/imageCardSide"
+        android:layout_width="280dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/imageCardCaption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFFFF"
+            android:textSize="20sp"
+            android:maxLines="4"
+            android:ellipsize="end" />
+
+        <Button
+            android:id="@+id/imageCardKeep"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_marginTop="16dp"
+            android:text="@string/image_keep"
+            android:textColor="#FFFFFFFF"
+            android:backgroundTint="#FF059669" />
+
+        <Button
+            android:id="@+id/imageCardToss"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_marginTop="12dp"
+            android:text="@string/image_toss"
+            android:textColor="#FFFFFFFF"
+            android:backgroundTint="#FF262626" />
+    </LinearLayout>
+</LinearLayout>

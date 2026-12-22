@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Slice H2: one read-only aux liveness dot - AuxPage.tsx:61-73. Rendered by `state` through
+     SeatPresenter.auxTone, exactly as a seat tile is, never a hardcoded `up` dot; the dot colour
+     itself comes from MbPageLogic.auxDotColor. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:paddingHorizontal="10px">
+
+    <View
+        android:id="@+id/mbAuxDot"
+        android:layout_width="12px"
+        android:layout_height="12px" />
+
+    <TextView
+        android:id="@+id/mbAuxDotLabel"
+        android:fontFeatureSettings="tnum"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4px"
+        android:textSize="7sp"
+        android:letterSpacing="0.1"
+        android:textColor="#FF78716C" />
+</LinearLayout>

@@ -1,0 +1,534 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- D2: first-run / settings screen. Shown until a valid base URL is persisted, and (slice 4C)
+     reachable again afterwards via a long-press on the panel header. Never auto-repairs what's
+     typed (UrlValidator rejects rather than rewrites). -->
+<!-- Slice 4C fix (owner ruling 2026-08-30, uiautomator-verified defect): a fourth field
+     (setupTokenInput) plus CANCEL pushed this form's natural height past the panel's 480px
+     budget. A fixed-height vertical LinearLayout doesn't overflow visibly when that happens:
+     it silently squeezes whichever child runs out of measure budget last (setupConnectButton
+     measured at 1px tall, setupCancelButton didn't even appear in the dump) rather than
+     clipping or scrolling. A ScrollView root is the fix that makes that failure mode
+     structurally impossible from here on: any future field addition scrolls instead of
+     collapsing a button to nothing. P2 (settings the owner can find): the root is now a vertical
+     LinearLayout = a fixed header row (title, CANCEL, SAVE) + a ScrollView body, so the buttons never
+     sit a long scroll away on the 480px Echo while the body keeps the anti-squeeze property. -->
+<!-- Button heights are EXPLICIT, not minHeight alone. Measured on the panel 2026-08-30:
+     minHeight="44dp" still rendered a 45px (36.9dp) button, because the platform Button style's
+     background insets are subtracted from the measured view. That is under this project's 40dp
+     wall-panel hit-target floor. minHeight stays as a second line of defence; layout_height is
+     what actually holds the size. -->
+<!-- ⚖ NO flagNoExtractUi, and that is a REVERSAL worth recording. Focusing a field here puts
+     the IME into fullscreen EXTRACT MODE (a full-screen editor + keyboard) on this 480-tall
+     landscape panel. That LOOKS like a defect and was diagnosed as one on 2026-08-30, then
+     measured: with flagNoExtractUi the keyboard simply covers the token field and CONNECT, the
+     form does not scroll out from under it, and you type a 43-character secret BLIND. Extract
+     mode is the platform MITIGATION for exactly this screen shape, not the problem: it shows the
+     full value as you type, and Done returns you to the form.
+     What actually failed during that diagnosis was the harness: an adb tap aimed at CONNECT hit
+     the keyboard, and a uiautomator dump kept showing the form because it dumps the app window
+     BEHIND the IME. An instrument fault, read as a UX defect. Do not "fix" this again without
+     driving a real 43-char entry end to end and looking at the screenshot. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/setupRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg">
+
+    <!-- Button order matters: SAVE then CANCEL, CANCEL rightmost, directly under the gear. A double tap on the gear lands its second tap on the harmless CANCEL, never on SAVE (which reconnects voice and PTT).
+         Fixed header: never scrolls. Both buttons are 48dp tall (explicit, see the note on
+         button heights above). CANCEL is gone on first run, there is no dashboard to go back to. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="4dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/setupTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/setup_title"
+                android:textColor="@color/fg_primary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/setupStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/warn_hot"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/setupConnectButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:minHeight="44dp"
+            android:layout_marginEnd="12dp"
+            android:text="@string/setup_connect" />
+
+        <Button
+            android:id="@+id/setupCancelButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:minHeight="44dp"
+            android:text="@string/setup_cancel"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/setupScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingHorizontal="24dp"
+            android:paddingBottom="16dp">
+
+            <!-- The column is sized in code (SetupScreen): min of 560dp and screen width minus 48dp. The 360dp here is only a placeholder. -->
+            <LinearLayout
+                android:id="@+id/setupColumn"
+                android:layout_width="360dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/setup_section_look"
+                android:textColor="@color/fg_dim"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.15"
+                android:layout_marginTop="14dp" />
+
+            <HorizontalScrollView
+                android:id="@+id/setupPresenterScroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:scrollbars="none"
+                android:visibility="visible">
+
+                <LinearLayout
+                    android:id="@+id/setupPresenterRow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <HorizontalScrollView
+                android:id="@+id/setupThemeScroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:scrollbars="none"
+                android:visibility="visible">
+
+                <LinearLayout
+                    android:id="@+id/setupThemeRow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <TextView
+                android:id="@+id/setupThemeNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/setup_theme_note"
+                android:textColor="@color/fg_dim"
+                android:textSize="11sp"
+                android:layout_marginTop="4dp"
+                android:visibility="gone" />
+
+            <!-- Slice S: scene pack switcher. Cards are added in code (SetupScreen), the row is
+                 cleared before every build. Shown only while the selected presenter is a scene and
+                 a pack is installed. Selection is applied on SAVE only; CANCEL changes nothing. -->
+            <TextView
+                android:id="@+id/setupSceneLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/setup_scene_label"
+                android:textColor="@color/fg_dim"
+                android:textSize="12sp"
+                android:layout_marginTop="8dp"
+                android:visibility="gone" />
+
+            <HorizontalScrollView
+                android:id="@+id/setupSceneScroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="0dp"
+                android:scrollbars="none"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/setupSceneRow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <!-- Scene import: rows are added in code (SetupScreen). Same visibility rule as the scene
+                 cards: shown only while the selected presenter is a scene. -->
+            <LinearLayout
+                android:id="@+id/setupImportBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="8dp"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/setupShelfBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="8dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/setup_section_connections"
+                android:textColor="@color/fg_dim"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.15"
+                android:layout_marginTop="14dp" />
+
+            <EditText
+                android:id="@+id/setupUrlInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/setup_hint"
+                android:inputType="textUri|textNoSuggestions"
+                android:singleLine="true"
+                android:textColor="@color/fg_primary"
+                android:textColorHint="@color/fg_faint" />
+
+            <TextView
+                android:id="@+id/setupError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/warn_hot"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp"
+                android:visibility="invisible" />
+
+            <!-- Slice 4B: optional voice server URL. Blank is a valid, correct answer, voice off,
+                 display keeps working fully (R2). -->
+            <TextView
+                
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/setup_voice_label"
+                android:textColor="@color/fg_dim"
+                android:textSize="12sp"
+                android:layout_marginTop="8dp" />
+
+            <EditText
+                android:id="@+id/setupVoiceUrlInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/setup_voice_hint"
+                android:inputType="textUri|textNoSuggestions"
+                android:singleLine="true"
+                android:textColor="@color/fg_primary"
+                android:textColorHint="@color/fg_faint" />
+
+            <TextView
+                android:id="@+id/setupVoiceError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/warn_hot"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp"
+                android:visibility="invisible" />
+
+            <!-- Slice 4C: the voice gateway's per-device bearer token. Blank is a valid, correct
+                 answer; no token means no Authorization header (VoiceLink). Deliberately PLAIN TEXT,
+                 not textPassword: owner ruling (2026-08-30). Masking a 43-char base64url token typed
+                 on a 960x480 wall panel via an on-screen keyboard, with no reveal affordance, turns
+                 one typo into a silent 401 with nothing on screen to diagnose it. The threat model
+                 is the owner's own ruling ("I am the only person that will know what is what"), so
+                 masking buys nothing while costing the one thing that matters: seeing what was
+                 typed. Do not "harden" this back to textPassword. The cockpit token below follows
+                 the same ruling. -->
+            <TextView
+                
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/setup_token_label"
+                android:textColor="@color/fg_dim"
+                android:textSize="12sp"
+                android:layout_marginTop="8dp" />
+
+            <EditText
+                android:id="@+id/setupTokenInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/setup_token_hint"
+                android:inputType="text|textNoSuggestions"
+                android:singleLine="true"
+                android:textColor="@color/fg_primary"
+                android:textColorHint="@color/fg_faint" />
+
+            <TextView
+                android:id="@+id/setupTokenError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/warn_hot"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp"
+                android:visibility="invisible" />
+
+            <TextView
+                
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/setup_cockpit_label"
+                android:textColor="@color/fg_dim"
+                android:textSize="12sp"
+                android:layout_marginTop="8dp" />
+
+            <EditText
+                android:id="@+id/setupCockpitUrlInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/setup_cockpit_hint"
+                android:inputType="textUri|textNoSuggestions"
+                android:singleLine="true"
+                android:textColor="@color/fg_primary"
+                android:textColorHint="@color/fg_faint" />
+
+            <TextView
+                android:id="@+id/setupCockpitUrlError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/warn_hot"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp"
+                android:visibility="gone" />
+
+            <TextView
+                
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/setup_cockpit_token_label"
+                android:textColor="@color/fg_dim"
+                android:textSize="12sp"
+                android:layout_marginTop="8dp" />
+
+            <EditText
+                android:id="@+id/setupCockpitTokenInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/setup_token_hint"
+                android:inputType="text|textNoSuggestions"
+                android:singleLine="true"
+                android:textColor="@color/fg_primary"
+                android:textColorHint="@color/fg_faint" />
+
+            <TextView
+                android:id="@+id/setupCockpitTokenError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/warn_hot"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/setup_shelf_label"
+                android:textColor="@color/fg_dim"
+                android:textSize="12sp"
+                android:layout_marginTop="8dp" />
+
+            <EditText
+                android:id="@+id/setupShelfUrlInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/setup_shelf_hint"
+                android:inputType="textUri|textNoSuggestions"
+                android:singleLine="true"
+                android:textColor="@color/fg_primary"
+                android:textColorHint="@color/fg_faint" />
+
+            <TextView
+                android:id="@+id/setupShelfUrlError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/warn_hot"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/setup_section_room"
+                android:textColor="@color/fg_dim"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.15"
+                android:layout_marginTop="14dp" />
+
+            <TextView
+                
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/setup_location_label"
+                android:textColor="@color/fg_dim"
+                android:textSize="12sp"
+                android:layout_marginTop="6dp" />
+
+            <EditText
+                android:id="@+id/setupLocationInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/setup_location_hint"
+                android:inputType="text|textNoSuggestions"
+                android:singleLine="true"
+                android:textColor="@color/fg_primary"
+                android:textColorHint="@color/fg_faint" />
+
+            <TextView
+                android:id="@+id/setupLocationError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/warn_hot"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/setupPermissionsLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/setup_section_permissions"
+                android:textColor="@color/fg_dim"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.15"
+                android:layout_marginTop="14dp"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/setupPermissionsBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone" />
+
+            <TextView
+                
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/setup_owner_label"
+                android:textColor="@color/fg_dim"
+                android:textSize="12sp"
+                android:layout_marginTop="8dp" />
+
+            <EditText
+                android:id="@+id/setupOwnerInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/setup_owner_hint"
+                android:inputType="textCapCharacters|textNoSuggestions"
+                android:singleLine="true"
+                android:textColor="@color/fg_primary"
+                android:textColorHint="@color/fg_faint" />
+
+            <TextView
+                android:id="@+id/setupOwnerError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/warn_hot"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/setupBondedNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/fg_dim"
+                android:textSize="11sp"
+                android:layout_marginTop="4dp"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/setupBluetoothAllow"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:minHeight="44dp"
+                android:layout_marginTop="4dp"
+                android:text="@string/setup_bluetooth_allow"
+                android:visibility="gone" />
+
+            <HorizontalScrollView
+                android:id="@+id/setupBondedScroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:scrollbars="none"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/setupBondedRow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/setup_signal_label"
+                android:textColor="@color/fg_dim"
+                android:textSize="12sp"
+                android:layout_marginTop="8dp" />
+
+            <EditText
+                android:id="@+id/setupSignalInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/setup_signal_hint"
+                android:inputType="text|textNoSuggestions"
+                android:singleLine="true"
+                android:textColor="@color/fg_primary"
+                android:textColorHint="@color/fg_faint" />
+
+            <TextView
+                android:id="@+id/setupSignalError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/warn_hot"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp"
+                android:visibility="gone" />
+
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

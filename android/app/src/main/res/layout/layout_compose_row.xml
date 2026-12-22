@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Idea 27 slice G5: one roster row of DeckSurfaceView's COMPOSE section, ported from
+     ComposePage.tsx's own ROW style (height 34, a hairline bottom border) - port assignment /
+     key / class / default ctx (K), tap toggles selection.
+
+     Anti-slop touch-craft rule (spec, 2026-08-30): the whole row is a tappable target, and the
+     reference's own 34 is a DESKTOP-browser measurement off an encoder-dial device. This is a
+     wall panel a finger hits standing up, so the row takes the 44dp preferred minimum rather
+     than the reference's literal height - the one place this file deliberately departs from
+     ComposePage.tsx. Row CONTENT (sizes, colours, columns) is unchanged. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="44dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingHorizontal="8dp">
+
+    <!-- tnum on both number columns: the port label changes with selection order and the ctx
+         column varies per model, so proportional digits would shift the columns. -->
+    <TextView
+        android:id="@+id/composeRowPort"
+        android:layout_width="46dp"
+        android:layout_height="wrap_content"
+        android:fontFeatureSettings="tnum"
+        android:textStyle="bold"
+        android:textSize="11sp" />
+
+    <TextView
+        android:id="@+id/composeRowKey"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textStyle="bold"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/composeRowClass"
+        android:layout_width="62dp"
+        android:layout_height="wrap_content"
+        android:textColor="#FF78716C"
+        android:textSize="10sp" />
+
+    <TextView
+        android:id="@+id/composeRowCtx"
+        android:layout_width="58dp"
+        android:layout_height="wrap_content"
+        android:fontFeatureSettings="tnum"
+        android:gravity="end"
+        android:textColor="#FF78716C"
+        android:textSize="10sp" />
+</LinearLayout>

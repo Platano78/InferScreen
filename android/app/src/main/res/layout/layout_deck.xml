@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Slice 4: DeckSurfaceView's content, the one model page for both machines. It replaced the
+     separate MB (seats, leaves, aux) and CONTROL (router, compose) pages. Top to bottom: the ON AIR
+     band (one cell per seat and the rig, built in code), the tab row (GPU-HOST, RIG, COMPOSE on
+     the left; the herald and P-CREATE controls on the right), then the scrolling body whose three
+     groups show one at a time.
+
+     Fixed high-contrast styling, no theme tokens: this surface is its own visual family, not a
+     themed presenter. Tile grids are built in DeckSurfaceView.kt from layout_mb_art_tile.xml (the
+     leaves), layout_control_tile.xml (the rig buttons), layout_mb_aux_dot.xml and
+     layout_compose_row.xml; only the frame lives here.
+
+     Geometry note: tile margins stay in px as the two old pages measured them (see
+     MbPageLogic.LEAF_TILE_ASPECT); text goes through sp. Tab and control targets are 48dp tall. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF0C0A09"
+    android:orientation="vertical">
+
+    <!-- ON AIR band. Cells are added in code; 68dp is about 84px on the Echo's density. -->
+    <LinearLayout
+        android:id="@+id/deckBand"
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp" />
+
+    <LinearLayout
+        android:id="@+id/deckTabRow"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="4dp">
+
+        <TextView
+            android:id="@+id/deckTabGpuHost"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:minWidth="56dp"
+            android:gravity="center"
+            android:paddingHorizontal="10dp"
+            android:text="GPU-HOST"
+            android:textStyle="bold"
+            android:textSize="13sp"
+            android:letterSpacing="0.08" />
+
+        <TextView
+            android:id="@+id/deckTabRig"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:minWidth="56dp"
+            android:layout_marginStart="4dp"
+            android:gravity="center"
+            android:paddingHorizontal="10dp"
+            android:text="RIG"
+            android:textStyle="bold"
+            android:textSize="13sp"
+            android:letterSpacing="0.08" />
+
+        <TextView
+            android:id="@+id/deckTabCompose"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:minWidth="56dp"
+            android:layout_marginStart="4dp"
+            android:gravity="center"
+            android:paddingHorizontal="10dp"
+            android:text="COMPOSE"
+            android:textStyle="bold"
+            android:textSize="13sp"
+            android:letterSpacing="0.08" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- GPU-host-wide controls that lived on the old SEATS and AUX pages. The herald verb
+             only shows when the host offers it (commands.summon); both use the TAP AGAIN arm. -->
+        <LinearLayout
+            android:id="@+id/deckCtlSummon"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:minWidth="88dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingHorizontal="8dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/deckCtlSummonTop"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#FFA8A29E"
+                android:textSize="8sp"
+                android:letterSpacing="0.1"
+                android:maxLines="1" />
+
+            <TextView
+                android:id="@+id/deckCtlSummonVerb"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textStyle="bold"
+                android:textSize="12sp"
+                android:letterSpacing="0.06"
+                android:maxLines="1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/deckCtlPcreate"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:minWidth="88dp"
+            android:layout_marginStart="6dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingHorizontal="8dp">
+
+            <TextView
+                android:id="@+id/deckCtlPcreateTop"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#FFA8A29E"
+                android:textSize="8sp"
+                android:letterSpacing="0.1"
+                android:maxLines="1" />
+
+            <TextView
+                android:id="@+id/deckCtlPcreateVerb"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textStyle="bold"
+                android:textSize="12sp"
+                android:letterSpacing="0.06"
+                android:maxLines="1" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#FF292524" />
+
+    <ScrollView
+        android:id="@+id/deckScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scrollbars="none">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- GPU-HOST: the leaves grid, then the aux liveness dots. -->
+            <LinearLayout
+                android:id="@+id/deckBodyMb"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="4px">
+
+                <!-- The inferred leaf and the basis it was inferred from (leaf.name is inferred,
+                     never reported), kept from the old SEATS header so an unknown leaf still
+                     carries context. Hidden when there is no host document. -->
+                <TextView
+                    android:id="@+id/deckLeafHeader"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="4dp"
+                    android:paddingTop="4dp"
+                    android:fontFeatureSettings="tnum"
+                    android:textColor="#FF8A837E"
+                    android:textSize="10sp"
+                    android:letterSpacing="0.1"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/deckLeavesFlipping"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="3dp"
+                    android:gravity="center"
+                    android:text="FLIPPING - CONTROLS SUPPRESSED"
+                    android:textColor="#FFFBBF24"
+                    android:textSize="11sp"
+                    android:letterSpacing="0.1"
+                    android:visibility="gone" />
+
+                <!-- A host that offers no flip targets is monitoring only, never a guessed
+                     roster. With no host document at all the text says why (code sets it). -->
+                <LinearLayout
+                    android:id="@+id/deckLeavesEmptyGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="24dp"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/deckLeavesEmptyTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="MONITORING ONLY"
+                        android:textColor="#FF8A837E"
+                        android:textStyle="bold"
+                        android:textSize="15sp"
+                        android:letterSpacing="0.1" />
+
+                    <TextView
+                        android:id="@+id/deckLeavesEmptyDetail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="this host offers no flip targets"
+                        android:textColor="#FF8A837E"
+                        android:textSize="10sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/deckLeafGrid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <!-- Read-only aux liveness: equal weight per dot spreads them across the row. -->
+                <LinearLayout
+                    android:id="@+id/deckAuxDots"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginVertical="10dp"
+                    android:orientation="horizontal"
+                    android:weightSum="0" />
+            </LinearLayout>
+
+            <!-- RIG: router status row, then the server-defined button tiles. -->
+            <LinearLayout
+                android:id="@+id/deckBodyRig"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="6dp">
+
+                    <ImageView
+                        android:id="@+id/controlRouterStatusIcon"
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:layout_marginEnd="6dp"
+                        android:scaleType="fitCenter" />
+
+                    <!-- Status left, trailing reading right (justify-between). The runs are
+                         coloured in code with a SpannableStringBuilder. The detail takes the
+                         weight so a long error truncates instead of squeezing the status. -->
+                    <TextView
+                        android:id="@+id/controlRouterStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.025"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/controlRouterStatusDetail"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:layout_marginStart="8dp"
+                        android:fontFeatureSettings="tnum"
+                        android:textColor="#FF78716C"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#FF292524" />
+
+                <LinearLayout
+                    android:id="@+id/controlRouterTiles"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- COMPOSE: the multi-model roster and its three verbs, unchanged. -->
+            <LinearLayout
+                android:id="@+id/deckBodyCompose"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/composeNotice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:id="@+id/composeRoster"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <!-- The rule belongs to the lastResult line and hides with it. -->
+                <View
+                    android:id="@+id/composeLastResultRule"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#FF1C1917"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/composeLastResult"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="4dp"
+                    android:textSize="10sp"
+                    android:visibility="gone" />
+
+                <!-- Hidden along with the verbs when a NOT CONFIGURED or NO ROSTER notice
+                     replaces the whole section. -->
+                <View
+                    android:id="@+id/composeVerbsRule"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#FF292524" />
+
+                <LinearLayout
+                    android:id="@+id/composeVerbs"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginBottom="12dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/composeVerbDryrun"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:fontFeatureSettings="tnum"
+                        android:gravity="center"
+                        android:background="#FF1C1917"
+                        android:textStyle="bold"
+                        android:textSize="12sp"
+                        android:letterSpacing="0.04"
+                        android:text="DRYRUN" />
+
+                    <TextView
+                        android:id="@+id/composeVerbLaunch"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginStart="1dp"
+                        android:gravity="center"
+                        android:background="#FF1C1917"
+                        android:textStyle="bold"
+                        android:textSize="12sp"
+                        android:letterSpacing="0.04"
+                        android:text="LAUNCH" />
+
+                    <TextView
+                        android:id="@+id/composeVerbStop"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginStart="1dp"
+                        android:gravity="center"
+                        android:background="#FF1C1917"
+                        android:textStyle="bold"
+                        android:textSize="12sp"
+                        android:letterSpacing="0.04"
+                        android:text="STOP" />
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </ScrollView>
+</LinearLayout>

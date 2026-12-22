@@ -1,0 +1,8 @@
+local.properties
+.gradle/
+build/
+*.iml
+.idea/
+
+# Kotlin compiler scratch (session-local caches, regenerated on every build).
+.kotlin/

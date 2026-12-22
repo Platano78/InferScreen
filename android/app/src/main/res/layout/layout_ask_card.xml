@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Idea 27, slice C/F: AskCardView's content. Fixed high-contrast styling, no theme tokens:
+     same rule as identityBadge, this overlays every presenter. Background is SOLID stone-950
+     (#0C0A09) - App.tsx's own root (`bg-stone-950`) is what AskCard.tsx renders over; the
+     reference never wraps it in its own translucent scrim, and a translucent one here let the
+     fleet panel bleed through underneath (fidelity pass, ruling: match the reference's opacity). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FF0C0A09"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/askSessionName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="#FFFBBF24"
+            android:textStyle="bold"
+            android:textSize="20sp" />
+
+        <TextView
+            android:id="@+id/askCountdown"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFFFF"
+            android:textSize="18sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/askTool"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="#FFFFFFFF"
+        android:textStyle="bold"
+        android:textSize="28sp" />
+
+    <TextView
+        android:id="@+id/askSummary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="#FFD4D4D4"
+        android:textSize="18sp" />
+
+    <TextView
+        android:id="@+id/askCwd"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:singleLine="true"
+        android:ellipsize="middle"
+        android:textColor="#FF9CA3AF"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <TextView
+        android:id="@+id/askStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FFD4D4D4"
+        android:textSize="16sp"
+        android:gravity="center"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="12dp">
+
+        <Button
+            android:id="@+id/askDeny"
+            android:layout_width="0dp"
+            android:layout_height="72dp"
+            android:layout_weight="1"
+            android:text="@string/ask_deny"
+            android:textColor="#FFFFFFFF"
+            android:backgroundTint="#FF262626" />
+
+        <Button
+            android:id="@+id/askAllow"
+            android:layout_width="0dp"
+            android:layout_height="72dp"
+            android:layout_weight="2"
+            android:layout_marginStart="16dp"
+            android:text="@string/ask_allow"
+            android:textColor="#FFFFFFFF"
+            android:backgroundTint="#FF059669" />
+    </LinearLayout>
+</LinearLayout>

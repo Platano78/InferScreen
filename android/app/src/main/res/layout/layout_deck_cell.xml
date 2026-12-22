@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Slice 4: one ON AIR cell of the DECK band. Built per poll by DeckSurfaceView from a
+     DeckLogic.BandCell. Fixed styling, no theme tokens, same rule as the other deck pieces.
+     The unknown look (hatched) is a background drawable assigned in code, never a number.
+     Text sizes are spent where they read at arm's length: the model name is the big line. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:layout_marginEnd="3dp"
+    android:orientation="vertical"
+    android:paddingHorizontal="6dp"
+    android:paddingTop="3dp"
+    android:paddingBottom="3dp">
+
+    <TextView
+        android:id="@+id/deckCellLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FF8A837E"
+        android:textSize="9sp"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/deckCellTitle"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:textColor="#FFFAFAF9"
+        android:textStyle="bold"
+        android:textSize="17sp"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="10sp"
+        android:autoSizeMaxTextSize="17sp"
+        android:maxLines="1" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/deckCellState"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textStyle="bold"
+            android:textSize="10sp"
+            android:letterSpacing="0.05"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/deckCellRate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFeatureSettings="tnum"
+            android:textColor="#FF22D3EE"
+            android:textStyle="bold"
+            android:textSize="10sp"
+            android:maxLines="1" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/deckCellBusy"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFeatureSettings="tnum"
+        android:textColor="#FF8A837E"
+        android:textSize="9sp"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+    <!-- The decode bar: a thin track with a fill whose width is a fraction of the SEAT'S OWN
+         session maximum (board RateScale), never of an invented full rate. -->
+    <LinearLayout
+        android:id="@+id/deckCellBarTrack"
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:layout_marginTop="2dp"
+        android:orientation="horizontal"
+        android:background="#FF1C1917">
+
+        <View
+            android:id="@+id/deckCellBarFill"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:background="#FF22D3EE" />
+    </LinearLayout>
+</LinearLayout>

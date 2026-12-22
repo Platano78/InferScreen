@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The PI chip on a pi session row: a dark teal pill with a thin teal edge, so
+     it reads as a marker rather than a button. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FF0F2E2E" />
+    <corners android:radius="4dp" />
+    <stroke
+        android:width="1dp"
+        android:color="#FF2DD4BF" />
+</shape>

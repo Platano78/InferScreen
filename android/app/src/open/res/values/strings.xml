@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Public build name. Each string here overrides the one of the same name in main. -->
+<resources>
+    <string name="app_name">InferScreen</string>
+    <string name="brand_name">INFERSCREEN</string>
+    <string name="setup_title">INFERSCREEN SETUP</string>
+    <string name="setup_title_public">INFERSCREEN SETUP</string>
+    <string name="firstrun_title">InferScreen</string>
+</resources>

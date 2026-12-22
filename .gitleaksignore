@@ -1,0 +1,4 @@
+# DeviceInfoProtocolTest: sequential-hex 0123...cdef doc fixture, not a credential
+android/app/src/test/java/app/inferscreen/net/cockpit/DeviceInfoProtocolTest.kt:generic-api-key:171
+# Same fixture as a whole-file add (a fresh single-commit tree, e.g. the public cut, reports it at its line in the file)
+android/app/src/test/java/app/inferscreen/net/cockpit/DeviceInfoProtocolTest.kt:generic-api-key:332

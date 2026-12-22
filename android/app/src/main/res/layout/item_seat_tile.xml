@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One seat/aux tile. Border colour = status (SeatTone), never overloaded to also mean
+     "channeling" - that's the separate fuchsia micro-line below the body (SeatsPage.tsx note:
+     "border = status, ring = cursor" on the reference device; there is no cursor here, but the
+     "one property per meaning" rule still holds). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/seatRoot"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="4dp"
+    android:layout_margin="2dp">
+
+    <TextView
+        android:id="@+id/seatLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="9sp"
+        android:textColor="@color/fg_dim" />
+
+    <TextView
+        android:id="@+id/seatBody"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:textColor="@color/fg_primary"
+        android:gravity="center"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/seatChanneling"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="8sp"
+        android:textStyle="bold"
+        android:textColor="@color/channeling"
+        android:visibility="gone" />
+</LinearLayout>

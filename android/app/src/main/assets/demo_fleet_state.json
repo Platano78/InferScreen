@@ -1,0 +1,70 @@
+{
+  "schema": "fleet-state/1",
+  "producer": "demo-fixture",
+  "generated_at_epoch": 1000000000,
+  "poll_interval_s": 8,
+  "intensity": 0.42,
+  "tier": 1,
+  "hosts": [
+    {
+      "id": "host-a",
+      "label": "host-a",
+      "addr": "10.0.0.11",
+      "role": "primary",
+      "reachable": true,
+      "checked_at_epoch": 1000000000,
+      "age_s": 2,
+      "leaf": { "name": "chat", "inferred_from": ":8081=demo-model :8080=--", "known_leaves": ["chat", "prod"] },
+      "activity": { "busy_slots": 1, "slots": 4, "decodes_per_s": 12.3, "queue_depth": 0, "intensity": 0.42 },
+      "thermals": {
+        "available": true, "status": "warm", "cpu_tctl_c": 68.0, "gpu_edge_c": 61.0,
+        "gpu_ppt_w": 80.0, "gpu_busy_pct": 40, "fan_control": "bios", "checked_at_epoch": 1000000000, "age_s": 2
+      },
+      "seats": [
+        {
+          "id": "worker", "label": "worker", "port": 8081, "state": "serving", "http_ok": true,
+          "ready": true, "occupant": { "id": "demo-model", "short_display": "DEMO-MODEL", "short": "demo-model" },
+          "busy": true, "busy_slots": 1, "slots": 4, "decodes_per_s": 12.3, "window_s": 10.0,
+          "checked_at_epoch": 1000000000, "age_s": 2, "ready_gate": "generation"
+        },
+        {
+          "id": "senior", "label": "senior", "port": 8080, "state": "empty", "http_ok": false,
+          "occupant": null, "busy": null, "checked_at_epoch": 1000000000, "age_s": 2
+        }
+      ],
+      "aux": [],
+      "hardware": null,
+      "hardware_reason": "no GPU telemetry source on this host"
+    },
+    {
+      "id": "host-b",
+      "label": "host-b",
+      "addr": "10.0.0.12",
+      "role": "lifeline",
+      "reachable": true,
+      "checked_at_epoch": 1000000000,
+      "age_s": 4,
+      "leaf": { "name": "unknown", "inferred_from": "no seat answering", "known_leaves": [] },
+      "activity": { "busy_slots": 0, "slots": 1, "decodes_per_s": null, "queue_depth": 0, "intensity": 0.0 },
+      "thermals": { "available": false, "status": "unknown" },
+      "seats": [
+        {
+          "id": "worker", "label": "worker", "port": 8081, "state": "unreachable", "http_ok": false,
+          "occupant": null, "busy": null, "reason": "connection refused",
+          "checked_at_epoch": 1000000000, "age_s": 4
+        }
+      ],
+      "aux": [],
+      "hardware": null,
+      "hardware_reason": "no GPU telemetry source on this host"
+    }
+  ],
+  "warnings": [
+    { "host": "host-a", "level": "warm", "code": "thermal", "text": "GPU 61C" }
+  ],
+  "relay": {
+    "producer_url": "http://example.local:8096/fleet-state.json",
+    "fetch_ok": true, "fetch_error": null, "fetched_at_epoch": 1000000000, "fetch_age_s": 0,
+    "consecutive_failures": 0, "never_succeeded": false, "served_at_epoch": 1000000000, "poll_interval_s": 8
+  }
+}

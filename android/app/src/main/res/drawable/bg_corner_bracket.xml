@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The HOME corner mark: an L-shaped 2dp bracket in dim grey, anchored to the bottom-right of
+     its view, so the spot where a hold opens VOICE can be found. Two fixed-size bars, no fill. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="2dp"
+        android:height="18dp"
+        android:gravity="bottom|end">
+        <shape android:shape="rectangle">
+            <solid android:color="#FF57534E" />
+        </shape>
+    </item>
+    <item
+        android:width="18dp"
+        android:height="2dp"
+        android:gravity="bottom|end">
+        <shape android:shape="rectangle">
+            <solid android:color="#FF57534E" />
+        </shape>
+    </item>
+</layer-list>

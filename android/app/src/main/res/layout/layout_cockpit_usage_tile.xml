@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Idea 27, slice D: one tape in CockpitSurfaceView's usage rail - ported from
+     UsageRail.tsx's per-limit block: label, percentage, a filled track, the detail line
+     (e.g. "resets Aug 2, 3:29am"). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:orientation="vertical"
+    android:paddingHorizontal="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/usageTileLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="#FFA8A29E"
+            android:textSize="10sp"
+            android:letterSpacing="0.06"
+            android:singleLine="true"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/usageTilePct"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="8dp"
+        android:layout_marginTop="2dp"
+        android:background="#FF44403C">
+
+        <View
+            android:id="@+id/usageTileFill"
+            android:layout_width="0dp"
+            android:layout_height="match_parent" />
+
+        <!-- Pace mark: 2dp near-white tick at the elapsed fraction of the window. Hidden until
+             the daemon sends a window; its left margin is set in code. -->
+        <View
+            android:id="@+id/usageTilePace"
+            android:layout_width="2dp"
+            android:layout_height="match_parent"
+            android:background="#FFFAFAF9"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/usageTileDetail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FF8A837E"
+        android:textSize="9sp"
+        android:singleLine="true"
+        android:ellipsize="end" />
+
+</LinearLayout>

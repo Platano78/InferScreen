@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Idea 27, slice F: full-bleed art tile, ported from ControlSlot.tsx's TileFrame - icon art
+     fills the tile, a tone-tinted flat scrim keeps the label legible (no blur/filter on the art
+     itself), and the label sits bottom-CENTRED with a text shadow (LABEL_SHADOW), matching
+     TileFrame's own `items-center justify-end` + `text-center` (ControlSlot.tsx:326). The 2dp
+     left+top strip carries the tone colour, matching the reference's border-l-2/border-t-2
+     treatment. controlTileFallbackGroup swaps in the plain accent+text row (this app's
+     pre-fidelity-pass look) whenever the config sent no icon or the file failed to decode -
+     ruling 3: never blank, never crash.
+
+     Fidelity fix slice H4b (defect 2): the height is no longer the hardcoded 88dp that produced a
+     2.24:1 letterbox - AspectTileFrame derives it, at ControlTileLogic.ROUTER_TILE_ASPECT, from the measured width at aspect 1.874, the
+     ratio measured off the running Car Thing's own router tile. See that class for the
+     measurements and for why the reference's fill-the-slot row sizing is deliberately not
+     reproduced here. -->
+<app.inferscreen.ui.cockpit.AspectTileFrame xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:layout_margin="1dp">
+
+    <View
+        android:id="@+id/controlTileBorder"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#FF44403C" />
+
+    <FrameLayout
+        android:id="@+id/controlTileArtGroup"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="2dp"
+        android:layout_marginTop="2dp"
+        android:background="#FF0C0A09">
+
+        <ImageView
+            android:id="@+id/controlTileArt"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop" />
+
+        <View
+            android:id="@+id/controlTileScrim"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- TileFrame's own `flex flex-col items-center justify-end ... text-center`
+             (ControlSlot.tsx:326) over its `relative w-full px-1 pb-1` content layer (:330):
+             bottom of the tile, children centred horizontally. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingHorizontal="5dp"
+            android:paddingBottom="3dp">
+
+            <TextView
+                android:id="@+id/controlTileArtName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:textStyle="bold"
+                android:textSize="12sp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:shadowColor="#E6000000"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:shadowRadius="3" />
+
+            <TextView
+                android:id="@+id/controlTileArtState"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textStyle="bold"
+                android:textSize="9sp"
+                android:letterSpacing="0.08"
+                android:shadowColor="#E6000000"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:shadowRadius="3" />
+
+            <!-- ControlSlot.tsx's ActionPill (`ActionTile`/`ToggleTile`, ~474-486) - the
+                 second line under RUNNING/STOPPED on a toggle tile, or the sole sublabel on an
+                 action tile when DeckSurfaceView.applyPill puts it there instead of on
+                 controlTileArtState above. Both share @drawable/bg_action_pill, tinted per
+                 ControlTileLogic.PillTone. -->
+            <TextView
+                android:id="@+id/controlTileArtPill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:background="@drawable/bg_action_pill"
+                android:paddingHorizontal="4dp"
+                android:paddingVertical="1dp"
+                android:textStyle="bold"
+                android:textSize="8sp"
+                android:letterSpacing="0.06"
+                android:visibility="gone" />
+
+            <!-- ControlSlot.tsx ModelTile's loaded-only bar: `mx-auto mt-0.5 h-[2px] w-6
+                 bg-emerald-400`. -->
+            <View
+                android:id="@+id/controlTileArtBar"
+                android:layout_width="20dp"
+                android:layout_height="2dp"
+                android:layout_marginTop="2dp"
+                android:layout_gravity="center_horizontal"
+                android:background="#FF34D399"
+                android:visibility="gone" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/controlTileFallbackGroup"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="2dp"
+        android:layout_marginTop="2dp"
+        android:background="#FF0C0A09"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:paddingHorizontal="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/controlTileName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:textColor="#FFFAFAF9"
+            android:textStyle="bold"
+            android:textSize="13sp"
+            android:maxLines="2"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/controlTileState"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            android:textSize="10sp"
+            android:letterSpacing="0.06" />
+    </LinearLayout>
+</app.inferscreen.ui.cockpit.AspectTileFrame>

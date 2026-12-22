@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One aux tile (e.g. tts-pocket, hermes-shim). Compact: no port line, no channeling line,
+     since aux units don't carry the same busy/channeling semantics as a seat. Border colour =
+     status via the same SeatTone mapping as a seat tile (SeatPresenter.auxTone). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/auxRoot"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="3dp"
+    android:layout_margin="2dp">
+
+    <TextView
+        android:id="@+id/auxLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="8sp"
+        android:textColor="@color/fg_dim" />
+
+    <TextView
+        android:id="@+id/auxBody"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="10sp"
+        android:textColor="@color/fg_primary"
+        android:gravity="center"
+        android:maxLines="1"
+        android:ellipsize="end" />
+</LinearLayout>

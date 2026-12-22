@@ -1,0 +1,20 @@
+# Python bytecode from the voice tools + their tests.
+__pycache__/
+*.py[cod]
+
+# Pytest / tooling caches.
+.pytest_cache/
+.ruff_cache/
+
+# Android build output is ignored by android/.gitignore; these are belt-and-braces
+# for anyone running Gradle from the repo root.
+.gradle/
+*.iml
+.idea/
+
+# Device images and dumps are LARGE and device-specific — they are the one thing
+# that must never be committed. A `dd` of this device's system partition is both
+# multi-GB and full of its identity.
+*.img
+*.img.gz
+*.tar.gz

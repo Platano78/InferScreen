@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- D3: no navigation stack, no tabs - setup and dashboard are two states of ONE screen,
+     never separate activities/back-stack entries. MainActivity toggles visibility between
+     the two included roots based on ConfigStore; there is nowhere else to navigate to. -->
+<!-- Idea 27, slice D: root is CockpitSwipeRoot (not a plain FrameLayout) so a horizontal fling
+     can be intercepted before it reaches any child - see that class's doc for why this has to
+     be the root's own onInterceptTouchEvent rather than a touch listener on top. -->
+<app.inferscreen.ui.cockpit.CockpitSwipeRoot xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cockpitSwipeRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- 🔴 layout_width/height are EXPLICIT here on purpose. An <include> only applies its own
+         layout params when BOTH are present; without them this include was sized to its CONTENT
+         (measured 960x421 on a 960x480 panel), which is the real reason the setup form squeezed
+         its last child to 1px instead of the screen clipping it visibly. The ScrollView inside
+         cannot be a safety net while its own host is content-sized. -->
+    <include
+        android:id="@+id/setupInclude"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        layout="@layout/layout_setup" />
+
+    <!-- Slice 1 (presenter seam): the dashboard is no longer a static include, the current
+         Presenter inflates its own root into this empty container at mount time, so a future
+         presenter swap can unmount/mount without an activity restart. -->
+    <FrameLayout
+        android:id="@+id/dashboardContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Idea 22 (surface arbiter / art frame): overlays dashboardContainer, GONE by default;
+         MainActivity toggles it on the ART surface decision. Sits BELOW identityBadge/demoBadge
+         in this file's z-order so those badges stay topmost even while art is showing. -->
+    <app.inferscreen.ui.arbiter.ArtFrameView
+        android:id="@+id/artFrame"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <!-- Idea 27, slice D: SurfaceArbiter's COCKPIT surface - the ported session grid + usage
+         rail. Mutually exclusive with artFrame/askCard by the arbiter's rule order (only one of
+         ART/ASK/COCKPIT is ever the current decision); sits above artFrame, below askCard, so an
+         alarm-preempted ASK still wins visually if both were ever toggled in the same frame. -->
+    <app.inferscreen.ui.cockpit.CockpitSurfaceView
+        android:id="@+id/cockpitSurface"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <!-- Slice 4 (owner ruling 2026-12-18): SurfaceArbiter's DECK surface, the one model page for
+         both machines (ON AIR band, GPU-HOST / RIG / COMPOSE tabs). It replaced the separate MB
+         and CONTROL pages. The second of three swipe stops, so the view order still matches the
+         swipe cycle: OVERVIEW (HOME), DECK, COCKPIT (AGENTS). Same mutual-exclusion rule as its
+         siblings (only one surface is ever the decision); sits above cockpitSurface, below askCard. -->
+    <app.inferscreen.ui.cockpit.DeckSurfaceView
+        android:id="@+id/deckSurface"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <!-- Voice port (owner ruling 2026-08-30): SurfaceArbiter's VOICE surface, the Patchbay
+         voice instrument. Not a swipe stop since 2026-12-18: it is opened by holding the bottom-right
+         corner of HOME (see homeCornerMark below) and a swipe in either direction leaves it for
+         HOME. It replaced the push-to-talk footer strip that every presenter used to host; voice is
+         a surface now, not a band under someone else's screen. Same mutual exclusion as its siblings.
+         Fixed styling, no theme tokens: the design language it ports has a single accent family
+         as its first rule, so recolouring it would recolour the thing that makes it one
+         instrument. -->
+    <app.inferscreen.ui.voice.VoiceSurfaceView
+        android:id="@+id/voiceSurface"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <!-- Idea 27 (cockpit ask card): SurfaceArbiter's ASK surface, above artFrame (mutually
+         exclusive with it by the arbiter's rule order: ASK outranks ART) and below the
+         identity badge. GONE by default; MainActivity toggles it on the ASK surface decision. -->
+    <app.inferscreen.ui.cockpit.AskCardView
+        android:id="@+id/askCard"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <!-- PatchBay image card (Keep / Toss): above every surface including the ask card, below the
+         identity badge. GONE by default; MainActivity shows it unless the panel is hiding
+         overlays (away mode, an ask on screen). -->
+    <app.inferscreen.ui.ImageCardView
+        android:id="@+id/imageCard"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <!-- Idea 01 (identity): lives here, not in a presenter's own layout, so it overlays all
+         four presenters uniformly (fixed high-contrast styling, no theme tokens), since it
+         must stay legible regardless of which theme is mounted underneath it. -->
+    <TextView
+        android:id="@+id/identityBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="24dp"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp"
+        android:background="@drawable/identity_badge_bg"
+        android:textColor="#FFFFFFFF"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:clickable="false"
+        android:focusable="false"
+        android:visibility="gone" />
+
+    <!-- Swipe wayfinding ("2/3  DECK"). LAST child of the root so it draws above every surface
+         above, and it must stay that way: the arbiter's ART frame and the VOICE instrument both
+         paint full-bleed, so anything earlier in this z-order is simply invisible on those stops.
+         GONE + alpha 0 at rest, and it is never interactive (clickable/focusable false, and
+         CockpitSwipeRoot's own onInterceptTouchEvent still sees every fling): it reports the
+         swipe, it never eats one. identityBadge keeps its own higher marginTop so the two do not
+         overlap when both are briefly up. -->
+    <TextView
+        android:id="@+id/surfaceWayfinding"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="6dp"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="4dp"
+        android:background="@drawable/bg_wayfinding"
+        android:textColor="#E7E5E4"
+        android:textSize="12sp"
+        android:letterSpacing="0.1"
+        android:textStyle="bold"
+        android:clickable="false"
+        android:focusable="false"
+        android:importantForAccessibility="no"
+        android:alpha="0"
+        android:visibility="gone" />
+    <!-- The HOME corner mark: a 2dp bracket in dim grey so the VOICE corner-hold spot is findable
+         (owner ruling 2026-12-18). Shown only on HOME by MainActivity. Never interactive: the hold
+         itself is peeked at in dispatchTouchEvent, so this view takes no touch and a tap on it
+         reaches the presenter underneath. -->
+    <View
+        android:id="@+id/homeCornerMark"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="6dp"
+        android:background="@drawable/bg_corner_bracket"
+        android:clickable="false"
+        android:focusable="false"
+        android:importantForAccessibility="no"
+        android:visibility="gone" />
+    <!-- P2: the settings gear. LAST child of the root so it draws above every surface. GONE at rest;
+         MainActivity.dispatchTouchEvent reveals it on any touch for 5 s, and a deliberate second tap
+         opens settings. The revealing touch was decided while the gear was GONE, so it cannot open
+         settings by accident. The 3 s hold on the top strip remains a second path. -->
+    <ImageButton
+        android:id="@+id/settingsGear"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="8dp"
+        android:padding="12dp"
+        android:background="@drawable/bg_settings_gear"
+        android:src="@drawable/ic_settings"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/setup_settings_gear"
+        android:visibility="gone" />
+</app.inferscreen.ui.cockpit.CockpitSwipeRoot>

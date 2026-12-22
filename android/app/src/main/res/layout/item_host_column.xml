@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One host column. Populated at runtime - host count varies (rule: "must not assume a
+     single host"), so MainActivity inflates one of these per entry in doc.hosts rather than a
+     fixed set of slots. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/hostRoot"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:orientation="vertical"
+    android:padding="4dp"
+    android:layout_margin="2dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/hostLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/fg_primary" />
+
+        <TextView
+            android:id="@+id/hostAgeBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:textSize="9sp"
+            android:textColor="@color/fg_faint" />
+    </LinearLayout>
+
+    <!-- leaf name - INFERRED, never reported as fact (law 2); inferred_from shown small, on its
+         own line so the basis (the only informative half of the string) is never the part
+         ellipsis eats. host.leaf == null -> both GONE, nothing claimed (R2). -->
+    <TextView
+        android:id="@+id/hostLeafName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="10sp"
+        android:textColor="@color/fg_dim"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/hostLeafBasis"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="9sp"
+        android:textColor="@color/fg_faint"
+        android:maxLines="2"
+        android:ellipsize="end" />
+
+    <LinearLayout
+        android:id="@+id/hostSeatRow1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:layout_marginTop="4dp" />
+
+    <LinearLayout
+        android:id="@+id/hostSeatRow2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:layout_marginTop="2dp" />
+
+    <!-- aux[] - parsed today, previously silently dropped. GONE when a host has no aux units,
+         so hosts without aux lose no space (R5a). A second row appears only past 3 entries. -->
+    <LinearLayout
+        android:id="@+id/hostAuxRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="2dp" />
+
+    <LinearLayout
+        android:id="@+id/hostAuxRow2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="2dp" />
+
+    <!-- Pins hostThermals to the column's bottom edge, aligned across every column (R5b). -->
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <TextView
+        android:id="@+id/hostThermals"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="9sp"
+        android:textColor="@color/fg_faint"
+        android:layout_marginTop="4dp"
+        android:maxLines="1"
+        android:ellipsize="end" />
+</LinearLayout>

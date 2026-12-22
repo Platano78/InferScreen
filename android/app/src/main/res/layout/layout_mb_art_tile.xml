@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Slice H2: one full-bleed art tile - a LEAVES leaf (LeavesPage.tsx:70-92) or the AUX pcreate
+     toggle (AuxPage.tsx:43-59). Identical structure in the reference: art, a flat tone-tinted
+     scrim over it, then centred text; only the text lines differ, so the ones a given kind does
+     not use are GONE.
+
+     Label placement is CENTRED IN THE TILE (items-center justify-center), NOT the bottom-left
+     that layout_control_tile.xml uses - that divergence is half of defect 2. The border is a full
+     2px rounded stroke (border-2 rounded), not ControlSlot's left+top hairline.
+
+     Height: the root is an AspectTileFrame, so a leaf tile's height is its measured width over
+     MbPageLogic.LEAF_TILE_ASPECT (1.112, measured off superbird: 188 x 169). The pcreate tile sets aspect to
+     0 and takes AuxPage.tsx:45's literal 110px instead. -->
+<app.inferscreen.ui.cockpit.AspectTileFrame
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mbArtTileRoot"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:layout_margin="4px">
+
+    <ImageView
+        android:id="@+id/mbArtTileArt"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:contentDescription="@null" />
+
+    <View
+        android:id="@+id/mbArtTileScrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <View
+        android:id="@+id/mbArtTileBorder"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:paddingHorizontal="4dp">
+
+        <!-- AuxPage.tsx:55's "PCREATE" - the identity above the verb. GONE on a leaf tile, whose
+             own name IS the identity. -->
+        <TextView
+            android:id="@+id/mbArtTileTop"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="8sp"
+            android:letterSpacing="0.1"
+            android:textColor="#FFA8A29E"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/mbArtTileName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:textSize="11sp"
+            android:letterSpacing="0.1"
+            android:textColor="#FFE7E5E4"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <!-- LeavesPage.tsx:86-88's UNCENSORED line. -->
+        <TextView
+            android:id="@+id/mbArtTileSub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            android:textSize="7sp"
+            android:letterSpacing="0.1"
+            android:textColor="#FFF87171"
+            android:visibility="gone" />
+
+        <!-- LeavesPage.tsx:89-90 / AuxPage.tsx:57-58 - TAP AGAIN while armed, SENT while
+             latched. -->
+        <TextView
+            android:id="@+id/mbArtTileState"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="8sp"
+            android:letterSpacing="0.1"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Not in the reference (superbird has no such tag): the active leaf was previously
+         signalled by a green border and brighter art ALONE, which is a colour-only signal.
+         This is the non-colour half of the same fact, top-start so it never collides with the
+         RFD badge at top-end. importantForAccessibility=no and not clickable, because the tile
+         itself is the tap target and this must never intercept it. -->
+    <TextView
+        android:id="@+id/mbArtTileActive"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_margin="6dp"
+        android:background="#CC0C0A09"
+        android:paddingHorizontal="4dp"
+        android:paddingVertical="2dp"
+        android:text="ACTIVE"
+        android:textStyle="bold"
+        android:textSize="10sp"
+        android:letterSpacing="0.1"
+        android:textColor="#34D399"
+        android:visibility="gone"
+        android:clickable="false"
+        android:focusable="false"
+        android:importantForAccessibility="no" />
+
+    <!-- LeavesPage.tsx:80-84 - any leaf outside the dailies. -->
+    <TextView
+        android:id="@+id/mbArtTileBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_margin="4px"
+        android:background="#FF1C1917"
+        android:paddingHorizontal="3dp"
+        android:paddingVertical="1dp"
+        android:text="RFD"
+        android:textStyle="bold"
+        android:textSize="7sp"
+        android:letterSpacing="0.1"
+        android:textColor="#FFFCD34D"
+        android:visibility="gone" />
+</app.inferscreen.ui.cockpit.AspectTileFrame>

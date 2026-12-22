@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Idea 01 (identity): the name chip's translucent dark rounded background. Fixed, not
+     theme-tokened: the chip overlays all four presenters and must stay legible under every
+     one of them. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#CC000000" />
+    <corners android:radius="10dp" />
+</shape>

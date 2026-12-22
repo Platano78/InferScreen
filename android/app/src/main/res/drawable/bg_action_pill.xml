@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Idea 27, slice F: ControlSlot.tsx's ActionPill (`rounded-sm px-1.5 py-0.5`) / the "NO PRESET"
+     -style dim badge - same small rounded rect either way, recoloured at runtime per
+     ControlTileLogic.PillTone via backgroundTintList (DeckSurfaceView.applyPill). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FF292524" />
+    <corners android:radius="2dp" />
+</shape>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Slice 4B: push-to-talk uplink only, no always-on listening, no wake word. Requested
+         at runtime on first press (API 30 requires it); mic opens only while the band is held. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Slice 4: walk-up presence detection. Declared so the permission CAN be granted (adb or
+         a tap on its settings row), but NEVER auto-requested by this app (R5) - a wall panel with
+         nobody in the room must not sit there displaying a permission dialog. Absent it,
+         presence stays dormant and the rest of the panel works exactly as before. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Owner arrival: foreground-only LE scan for the owner's phone (address from the device
+         file owner_ble). ACCESS_FINE_LOCATION is what Android 11 demands for scan results.
+         Never auto-requested: asked only from a tap on its settings row (or granted with adb).
+         Not granted means the scanner logs and stays off. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <!-- Android 12+ uses BLUETOOTH_SCAN/BLUETOOTH_CONNECT instead of the legacy pair. -->
+    <!-- neverForLocation: we never derive location from scans; it drops the location prompt on Android 12+. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="s" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@android:drawable/sym_def_app_icon"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.InferScreen"
+        android:usesCleartextTraffic="true"
+        android:supportsRtl="true">
+
+        <!-- D6: landscape + keep-awake, but deliberately NOT a HOME-category launcher -
+             a kiosk launcher role is a later slice. -->
+        <!-- Slice 4C: adjustResize (was unset) so the on-screen keyboard resizes the window
+             instead of covering it - on a 480px-tall panel an unresized keyboard hides the
+             ScrollView's lower fields entirely. Paired with layout_setup.xml's ScrollView so the
+             focused field scrolls into view above the keyboard rather than staying hidden
+             beneath it. -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="landscape"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- Shutter = do not disturb: system_server fires these two intents on every lens-shutter open. Claiming them
+             keeps the stock camera off the screen. No UI, finishes in onCreate, own task affinity, never in recents,
+             never starts MainActivity. -->
+        <activity
+            android:name=".ShutterTrampolineActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity="app.inferscreen.shutter">
+            <intent-filter>
+                <action android:name="android.media.action.STILL_IMAGE_CAMERA" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.media.action.STILL_IMAGE_CAMERA_SECURE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
